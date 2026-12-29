@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookwise: live dashboard</title>
+<meta name="description" content="Name a book you liked, or pick a genre. It pulls the best-rated matches off the shelf.">
+<meta name="theme-color" content="#0b1f17">
+<meta property="og:title" content="Bookwise">
+<meta property="og:description" content="Name a book you liked, or pick a genre. It pulls the best-rated matches off the shelf.">
+<meta property="og:image" content="https://retrod18.github.io/bookrecommendationsystem/hero.jpg">
+<link rel="canonical" href="https://retrod18.github.io/bookrecommendationsystem/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg color='%23f0b43c'%3E%3Cpath d='M7 5h5v22H7zM14 8h4v19h-4z' fill='currentColor'/%3E%3Cpath d='M20 8.5l4.2-1.1 4.6 18-4.2 1.1z' fill='currentColor'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="home" href="#top" aria-label="Bookwise, back to top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M7 5h5v22H7zM14 8h4v19h-4z" fill="currentColor"/><path d="M20 8.5l4.2-1.1 4.6 18-4.2 1.1z" fill="currentColor"/></svg><span>Bookwise</span></a><a href="#dash">Dashboard</a><a href="#how">How it works</a><a href="https://github.com/Retrod18/bookrecommendationsystem">Code ↗</a></header>
+<section class="hero" id="top"><canvas id="scene" aria-hidden="true"></canvas>
+<div class="hero-copy"><h1>Bookwise</h1><p>Name a book you liked, or pick a genre. It pulls the best-rated matches off the shelf.</p><div class="acts"><a class="btn btn-solid" href="#dash">Open the dashboard</a></div></div></section>
+<noscript><p>The dashboard needs JavaScript. The code is at <a href="https://github.com/Retrod18/bookrecommendationsystem">https://github.com/Retrod18/bookrecommendationsystem</a>.</p></noscript>
+<main class="dash" id="dash"><div class="dash-head"><h2>Find your next book</h2><p>Search 247 books by title, or choose one or more genres.</p></div>
+<div class="grid">
+<div class="col c4"><section class="panel"><h3>Start from a book</h3><form id="form"><div class="field"><label for="title">Title</label><input type="search" id="title" list="titles" autocomplete="off" value="war and peace"><datalist id="titles"></datalist></div><div class="acts" style="margin-top:14px"><button class="btn btn-solid">Find matches</button><button class="btn btn-ghost" type="button" id="lucky">Surprise me</button></div></form>
+<h3 style="margin-top:32px">Or pick genres</h3><div class="chips" id="genres"></div></section>
+<section class="panel"><h3>Books per genre</h3><p>Click one to browse it.</p><ul id="count"></ul></section>
+<section class="panel"><h3>How the ratings spread</h3><p>Average reader rating, in steps of 0.2.</p><ul id="spread"></ul></section></div>
+<section class="panel c8" aria-live="polite"><h3 id="head"></h3><p id="found"></p><div id="results"></div></section>
+</div></main>
+<section class="notes" id="how"><h2>How it works</h2><div><h3>What runs here</h3><p>The recommender's logic, moved from pandas to your browser with the same 247 books.</p></div><div><h3>How it picks</h3><p>It finds the first title containing all your words, takes that book's genres, and returns the five highest-rated books that share one.</p></div><div><h3>Limits</h3><p>It matches on genre and rating only. It does not read the summaries or learn your taste.</p></div></section>
+<section class="run"><div><h2>Run it yourself</h2><p>The same search and genre picks, as a Streamlit app.</p><a class="btn btn-ghost" href="https://github.com/Retrod18/bookrecommendationsystem">See the code ↗</a></div><pre tabindex="0" aria-label="Commands to run the project"><code>git clone https://github.com/Retrod18/bookrecommendationsystem
+cd bookrecommendationsystem
+pip install -r requirements.txt
+streamlit run app.py</code></pre></section>
+<footer><strong>Bookwise</strong><span>Built by <a href="https://retrod18.github.io/portfolio/">Dhruv Sharma</a></span><a href="https://github.com/Retrod18/bookrecommendationsystem">Code on GitHub</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
